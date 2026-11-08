@@ -194,6 +194,7 @@ parseAtom = do
     "#f" -> Bool False -- TODO(emi): can't happen anymore
     _ -> Atom atom
 
+-- TODO(emi): WE CANT PARSE -x as a negative numebr yet btw LOL
 -- parseNumber :: Parser LispVal
 -- parseNumber = liftM (Number . read) $ many1 digit
 parseNumber :: Parser LispVal
