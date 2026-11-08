@@ -403,9 +403,8 @@ eval env (List [Atom "if", pred_, conseq, alt]) =
   do
     result <- eval env pred_
     case result of
-      Bool True -> eval env conseq
       Bool False -> eval env alt
-      notBool -> throwError $ TypeMismatch "boolean" notBool
+      _ -> eval env conseq
 eval env (List [Atom "load", String filename]) = load filename >>= liftM last . mapM (eval env)
 eval env (List [Atom "set!", Atom var, form]) = eval env form >>= setVar env var
 eval env (List [Atom "define", Atom var, form]) = eval env form >>= defineVar env var
