@@ -57,3 +57,14 @@
 
 (define (map fun lst)          (foldr (lambda (x y) (cons (fun x) y)) '() lst))
 (define (filter pred lst)      (foldr (lambda (x y) (if (pred x) (cons x y) y)) '() lst))
+
+(define (list? obj)
+  (cond ((null? obj) #t)
+        ((pair? obj) (list? (cdr obj)))
+        (else #f)))
+(define (list-tail lst k)      (if (zero? k) lst (list-tail (cdr lst) (- k 1))))
+(define (list-ref lst k)       (car (list-tail lst k)))
+(define (append xs ys)         (if (null? xs)
+                                   ys
+                                   (cons (car xs)
+                                         (append (cdr xs) ys))))
