@@ -110,6 +110,10 @@ bindVars envRef bindings = readIORef envRef >>= extendEnv >>= newIORef
       ref <- newIORef value
       return (var, ref)
 
+-- TODO(emi): implementing number tower
+--            we need an integer type
+--            and then a number type which can be either complex c real c rational c integer
+
 data LispVal
   = Atom String
   | List [LispVal]
